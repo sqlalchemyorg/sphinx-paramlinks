@@ -425,7 +425,11 @@ def setup(app):
     # sphinx node along with contextual information.
     app.add_role_to_domain("py", "paramref", PyXRefRole())
 
-    app.connect("autodoc-process-docstring", autodoc_process_docstring)
+    # sphinx-autodoc-typehints needs the original parameter names at
+    # priority 501 to insert the corresponding :type: fields.
+    app.connect(
+        "autodoc-process-docstring", autodoc_process_docstring, priority=502
+    )
     app.connect("builder-inited", add_stylesheet)
     app.connect("build-finished", copy_stylesheet)
     app.connect("doctree-read", build_index)
