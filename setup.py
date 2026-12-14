@@ -3,7 +3,6 @@ import re
 
 from setuptools import setup
 
-
 v = open(
     os.path.join(os.path.dirname(__file__), "sphinx_paramlinks/__init__.py")
 )

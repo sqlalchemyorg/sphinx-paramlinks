@@ -14,7 +14,6 @@ from sphinx.util import logging
 from sphinx.util.console import bold
 from sphinx.util.osutil import copyfile
 
-
 # the searchindex.js system relies upon the object types
 # in the PythonDomain to create search entries
 
@@ -304,8 +303,8 @@ def lookup_params(app, env, node, contnode):
         # or:
         # docstring of module.clsname.methname
         #
-        # as the path component can be optional - we use non-capturing group (?:<regex>)
-        # to potentially discard it.
+        # as the path component can be optional - we use non-capturing group
+        # (?:<regex>) to potentially discard it.
         docstring_match = re.match(r"(?:.*?:|^)docstring of (.*)", node.source)
         if docstring_match:
             full_attr_path = docstring_match.group(1)
